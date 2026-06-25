@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Yasmin 💖</title>
+    
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Pro / Solid Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-pink: #c9184a;
+            --gold: #ffb703;
+            --box-color: #ff3366;
+            --box-lid-color: #ff1a53;
+            --ribbon-color: #ffb703;
+            --gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: var(--gradient);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Smooth Floating Background Hearts */
+        #bgCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Container Glassmorphism Setup */
+        .page {
+            position: absolute;
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.3);
+            z-index: 10;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .page.exit {
+            opacity: 0;
+            transform: scale(0.85) translateY(-60px);
+            pointer-events: none;
+        }
+
+        /* --- PAGE 1: WELCOME BABY --- */
+        h1.welcome-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+            text-shadow: 2px 3px 6px rgba(0,0,0,0.06);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        p.welcome-sub {
+            font-size: 1.15rem;
+            color: #4a4a4a;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .welcome-heart {
+            font-size: 4.5rem;
+            color: var(--pink);
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: pulseHeart 1.4s infinite ease-in-out;
+            filter: drop-shadow(0 8px 20px rgba(255,77,109,0.45));
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(201, 24, 74, 0.35);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 12px 35px rgba(201, 24, 74, 0.55);
+        }
+
+        /* --- PAGE 2: REALISTIC 3D GIFT BOX DESIGN --- */
+        .gift-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .realistic-box {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            transform-style: preserve-3d;
+            animation: gentleFloat 3s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 130px;
+            height: 36px;
+            background: var(--box-lid-color);
+            left: -5px;
+            top: -22px;
+            border-radius: 4px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            z-index: 6;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-origin: top center;
+        }
+
+        .box-lid::before {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: var(--ribbon-color);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            top: -18px;
+            left: 38px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .box-lid::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: var(--ribbon-color);
+            border-radius: 50% 50% 50% 0%;
+            transform: rotate(-45deg);
+            top: -18px;
+            left: 64px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .lid-ribbon {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: var(--ribbon-color);
+            left: 55px;
+            top: 0;
+        }
+
+        .box-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--box-color);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .body-ribbon {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: var(--ribbon-color);
+            left: 50px;
+            top: 0;
+        }
+
+        /* Box Open Animations */
+        .gift-container.opened .box-lid {
+            transform: translateY(-130px) rotateX(-120deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .gift-container.opened .realistic-box {
+            transform: scale(0);
+            height: 0;
+            margin: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- LIVE WORD WRITING BOX (TYPEWRITER EFFECT) --- */
+        .typing-box {
+            font-size: 1.15rem;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.6;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px;
+            opacity: 0;
+            display: none;
+            text-align: center;
+        }
+
+        .gift-container.opened .typing-box {
+            display: flex;
+            opacity: 1;
+        }
+
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: writeWord 0.3s ease forwards;
+            margin: 0 3px;
+        }
+
+        /* Next Page Button Style (Initially Hidden) */
+        .next-page-btn {
+            margin-top: 25px;
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            transition: all 0.5s ease;
+            display: none;
+        }
+
+        .next-page-btn.show {
+            display: inline-block;
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* --- PAGE 3: ROYAL FINAL MESSAGE --- */
+        .final-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--dark-pink);
+            line-height: 1.3;
+            text-shadow: 2px 4px 12px rgba(201, 24, 74, 0.18);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease-out;
+        }
+
+        .page.active .final-message {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .final-sub {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ff4d6d;
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* --- ANIMATIONS KEYFRAMES --- */
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        @keyframes writeWord {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- 1️⃣ PAGE 1: WELCOME BABY -->
+    <div class="page active" id="page1">
+        <div class="welcome-heart">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h1 class="welcome-text">Welcome Baby!</h1>
+        <p class="welcome-sub">তোমার জন্য একটা স্পেশাল সারপ্রাইজ আছে এখানে।</p>
+        <button class="btn" onclick="nextPage('page1', 'page2')">
+            সারপ্রাইজটি খোলো ✨
+        </button>
+    </div>
+
+    <!-- 2️⃣ PAGE 2: REALISTIC GIFT BOX & TYPEWRITER WORD ENGINE -->
+    <div class="page" id="page2" style="background: rgba(255, 255, 255, 0.94);">
+        <div class="gift-container" id="giftWrapper">
+            
+            <!-- Real Look CSS 3D Box -->
+            <div class="realistic-box" onclick="openRealisticGift()">
+                <div class="box-lid">
+                    <div class="lid-ribbon"></div>
+                </div>
+                <div class="box-body">
+                    <div class="body-ribbon"></div>
+                </div>
+            </div>
+            
+            <!-- Custom Bengali Typewriter Element -->
+            <div class="typing-box" id="liveTextWriter"></div>
+
+            <!-- Next Page Button -->
+            <button class="btn next-page-btn" id="nextPageBtn" onclick="nextPage('page2', 'page3')">
+                পরের পৃষ্ঠা ➡️
+            </button>
+            
+        </div>
+    </div>
+
+    <!-- 3️⃣ PAGE 3: FINAL ROMANTIC MESSAGE -->
+    <div class="page" id="page3" style="background: rgba(255, 255, 255, 0.95); max-width: 550px;">
+        <div class="final-message">
+            I love you baby,<br>you are always mine! 💖
+        </div>
+        <div class="final-sub">✨ Forever & Always ✨</div>
+    </div>
+
+    <script>
+        /* --- Page Switch Engine --- */
+        function nextPage(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+            
+            current.classList.remove('active');
+            current.classList.add('exit');
+            
+            setTimeout(() => {
+                next.classList.add('active');
+            }, 400);
+        }
+
+        /* --- Open Box and Trigger Live Bangla Writing Effect --- */
+        function openRealisticGift() {
+            const wrapper = document.getElementById('giftWrapper');
+            wrapper.classList.add('opened');
+            burstHearts(20); 
+
+            // exact requested text content
+            const messageString = "প্রতিদিন তোমাকে দেখতে না পাওয়ার কষ্ট আছে, কিন্তু তোমার আওয়াজ শুনলেই মনে হয় তুমি ঠিক আমার পাশেই আছো। দূরত্ব আমাদের আলাদা রাখতে পারে, কিন্তু আমার ভালোবাসা কোনোদিন তোমার থেকে দূরে যেতে পারবে না।";
+            const writerContainer = document.getElementById('liveTextWriter');
+            const wordsArray = messageString.split(" ");
+            
+            // Loop and render word-by-word with typewriter animation
+            wordsArray.forEach((word, index) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'word';
+                wordSpan.innerText = word;
+                wordSpan.style.animationDelay = `${index * 0.25}s`; // Smooth standard speed for Bangla reading flow
+                writerContainer.appendChild(wordSpan);
+            });
+
+            // Reveal Next Page button right after typing sequence completes
+            const totalDelay = wordsArray.length * 250 + 400; 
+            setTimeout(() => {
+                const nextBtn = document.getElementById('nextPageBtn');
+                nextBtn.classList.add('show');
+            }, totalDelay);
+        }
+
+        /* --- Background Canvas Hearts Engine --- */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Heart {
+            constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 12 + 8;
+                this.speed = Math.random() * 1.5 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#ff4d6d';
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y + this.size * 0.3);
+                ctx.bezierCurveTo(this.x, this.y, this.x - this.size/2, this.y, this.x - this.size/2, this.y + this.size * 0.3);
+                ctx.bezierCurveTo(this.x - this.size/2, this.y + this.size, this.x, this.y + this.size * 1.2, this.x, this.y + this.size * 1.4);
+                ctx.bezierCurveTo(this.x, this.y + this.size * 1.2, this.x + this.size/2, this.y + this.size, this.x + this.size/2, this.y + this.size * 0.3);
+                ctx.bezierCurveTo(this.x + this.size/2, this.y, this.x, this.y, this.x, this.y + this.size * 0.3);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for(let i=0; i<20; i++) hearts.push(new Heart());
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            hearts.forEach(h => { h.update(); h.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function burstHearts(count) {
+            for(let i=0; i<count; i++) {
+                setTimeout(() => {
+                    let h = new Heart();
+                    h.speed = Math.random() * 5 + 2.5;
+                    h.size = Math.random() * 20 + 10;
+                    hearts.push(h);
+                }, i * 10);
+            }
+        }
+    </script>
+</body>
+</html>
